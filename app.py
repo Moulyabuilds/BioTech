@@ -116,7 +116,7 @@ app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 os.makedirs("/tmp/uploads", exist_ok=True)
 os.makedirs("/tmp/database", exist_ok=True)
 
-DATABASE = "database/biotech.db"
+DATABASE = "/tmp/database/biotech.db"
 
 
 # DATABASE SETUP
