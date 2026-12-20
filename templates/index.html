@@ -91,100 +91,6 @@
 
     </section>
 
-
-    <!-- HARDWARE ANALYSIS SECTION -->
-    
-    <section class="hardware-section" id="hardware">
-
-        <div class="section-heading">
-            <span class="section-tag">HARDWARE TECHNOLOGY</span>
-
-            <h2>Fingerprint <span>Hardware Analysis</span></h2>
-
-            <p>
-                Exploring fingerprint acquisition through an optical
-                fingerprint sensor and microcontroller.
-            </p>
-        </div>
-
-        <div class="analysis-content">
-
-            <div class="analysis-image">
-                <img src="{{ url_for('static', filename='images/fingerprint-hardware.png') }}"
-                     alt="Fingerprint sensor and ESP32 hardware">
-
-                <span class="scan-line"></span>
-            </div>
-
-            <div class="analysis-details">
-
-                <h3>ESP32 + R307 Fingerprint Sensor</h3>
-
-                <p>
-                    The hardware component explores capturing fingerprint
-                    data using the R307 optical fingerprint sensor and
-                    communicating through an ESP32 microcontroller.
-                </p>
-
-                <ul>
-                    <li>Optical fingerprint acquisition</li>
-                    <li>Fingerprint sensor communication</li>
-                    <li>ESP32 microcontroller integration</li>
-                    <li>AI prediction system integration</li>
-                </ul>
-
-                <form method="POST" action="/capture" id="captureForm"
-                      style="margin-top: 20px;">
-
-                    <button type="submit" class="primary-button"
-                            id="captureButton">
-                        Capture from R307 Sensor
-                    </button>
-
-                </form>
-
-            </div>
-
-        </div>
-
-        {% if hardware_results %}
-
-            <div class="result-card">
-
-                <h3>Hardware Capture Results</h3>
-
-                <p>
-                    Predicted blood group:
-                    <strong>{{ hardware_results[0].blood_group }}</strong>
-                </p>
-
-                <div class="confidence-section">
-
-                    <h4>Model Confidence Level</h4>
-
-                    <div class="confidence-value">
-                        {{ hardware_results[0].confidence }}%
-                    </div>
-
-                </div>
-
-                <h4>Top 3 Predictions</h4>
-
-                {% for result in hardware_results %}
-
-                    <div class="result-row">
-                        <span>{{ result.blood_group }}</span>
-                        <span>{{ result.confidence }}%</span>
-                    </div>
-
-                {% endfor %}
-
-            </div>
-
-        {% endif %}
-
-    </section>
-
     <!-- FINGERPRINT IMAGE ANALYSIS SECTION -->
 
     <section class="image-analysis-section" id="image-analysis">
@@ -293,6 +199,100 @@
                 <h4>Top 3 Predictions</h4>
 
                 {% for result in results %}
+
+                    <div class="result-row">
+                        <span>{{ result.blood_group }}</span>
+                        <span>{{ result.confidence }}%</span>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    
+    <!-- HARDWARE ANALYSIS SECTION -->
+    
+    <section class="hardware-section" id="hardware">
+
+        <div class="section-heading">
+            <span class="section-tag">HARDWARE TECHNOLOGY</span>
+
+            <h2>Fingerprint <span>Hardware Analysis</span></h2>
+
+            <p>
+                Exploring fingerprint acquisition through an optical
+                fingerprint sensor and microcontroller.
+            </p>
+        </div>
+
+        <div class="analysis-content">
+
+            <div class="analysis-image">
+                <img src="{{ url_for('static', filename='images/fingerprint-hardware.png') }}"
+                     alt="Fingerprint sensor and ESP32 hardware">
+
+                <span class="scan-line"></span>
+            </div>
+
+            <div class="analysis-details">
+
+                <h3>ESP32 + R307 Fingerprint Sensor</h3>
+
+                <p>
+                    The hardware component explores capturing fingerprint
+                    data using the R307 optical fingerprint sensor and
+                    communicating through an ESP32 microcontroller.
+                </p>
+
+                <ul>
+                    <li>Optical fingerprint acquisition</li>
+                    <li>Fingerprint sensor communication</li>
+                    <li>ESP32 microcontroller integration</li>
+                    <li>AI prediction system integration</li>
+                </ul>
+
+                <form method="POST" action="/capture" id="captureForm"
+                      style="margin-top: 20px;">
+
+                    <button type="submit" class="primary-button"
+                            id="captureButton">
+                        Capture from R307 Sensor
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% if hardware_results %}
+
+            <div class="result-card">
+
+                <h3>Hardware Capture Results</h3>
+
+                <p>
+                    Predicted blood group:
+                    <strong>{{ hardware_results[0].blood_group }}</strong>
+                </p>
+
+                <div class="confidence-section">
+
+                    <h4>Model Confidence Level</h4>
+
+                    <div class="confidence-value">
+                        {{ hardware_results[0].confidence }}%
+                    </div>
+
+                </div>
+
+                <h4>Top 3 Predictions</h4>
+
+                {% for result in hardware_results %}
 
                     <div class="result-row">
                         <span>{{ result.blood_group }}</span>
