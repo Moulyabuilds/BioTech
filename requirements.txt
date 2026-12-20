@@ -1,12 +1,6 @@
-
 Flask
 numpy
-pandas
 Pillow
-opencv-python
-scikit-learn
-joblib
-matplotlib
-seaborn
-SQLAlchemy
-reportlab
+onnxruntime
+gunicorn
+pyserial
