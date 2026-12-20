@@ -110,10 +110,10 @@ def capture_fingerprint():
     return image_path
 
 app.config["SECRET_KEY"] = "biotech-development"
-app.config["UPLOAD_FOLDER"] = "uploads"
+app.config["UPLOAD_FOLDER"] = "/tmp/uploads"
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 
-os.makedirs("uploads", exist_ok=True)
+os.makedirs("/tmp/uploads", exist_ok=True)
 os.makedirs("database", exist_ok=True)
 
 DATABASE = "database/biotech.db"
