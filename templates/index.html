@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioTech | AI Fingerprint Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">
+        <span class="logo-icon">🧬</span>
+        Bio<span>Tech</span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="/" class="active">Home</a>
+        <a href="/about">About</a>
+        <a href="#hardware">Hardware Analysis</a>
+        <a href="#image-analysis">Image Analysis</a>
+        <a href="#blood-types">Blood Types</a>
+        <a href="/history">Prediction History</a>
+    </nav>
+
+    <a href="#image-analysis" class="nav-button">
+        Get Started →
+    </a>
+</header>
+
+<main>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                <span class="pulse"></span>
+                Innovating for a Healthier Tomorrow
+            </div>
+
+            <h1>
+                Advanced<br>
+                <span>Biotechnology</span><br>
+                for a Better Life
+            </h1>
+
+            <p class="hero-description">
+                Explore AI-powered fingerprint analysis.
+                Discover our experimental approach to fingerprint-based
+                blood group classification.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#image-analysis" class="primary-button">
+                    Explore More →
+                </a>
+
+                <a href="/about" class="secondary-button">
+                    Learn More
+                </a>
+            </div>
+
+            <div class="feature-cards">
+
+                <div class="feature-card">
+                    <span class="feature-icon">⚗</span>
+                    <p>AI-Powered<br>Research</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">✚</span>
+                    <p>Fingerprint<br>Analysis</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">🧬</span>
+                    <p>Innovative<br>Technology</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="hero-visual"
+             aria-label="Glowing fingerprint hologram">
+        </div>
+
+    </section>
+
+
+    <!-- HARDWARE ANALYSIS SECTION -->
+    
+    <section class="hardware-section" id="hardware">
+
+        <div class="section-heading">
+            <span class="section-tag">HARDWARE TECHNOLOGY</span>
+
+            <h2>Fingerprint <span>Hardware Analysis</span></h2>
+
+            <p>
+                Exploring fingerprint acquisition through an optical
+                fingerprint sensor and microcontroller.
+            </p>
+        </div>
+
+        <div class="analysis-content">
+
+            <div class="analysis-image">
+                <img src="{{ url_for('static', filename='images/fingerprint-hardware.png') }}"
+                     alt="Fingerprint sensor and ESP32 hardware">
+
+                <span class="scan-line"></span>
+            </div>
+
+            <div class="analysis-details">
+
+                <h3>ESP32 + R307 Fingerprint Sensor</h3>
+
+                <p>
+                    The hardware component explores capturing fingerprint
+                    data using the R307 optical fingerprint sensor and
+                    communicating through an ESP32 microcontroller.
+                </p>
+
+                <ul>
+                    <li>Optical fingerprint acquisition</li>
+                    <li>Fingerprint sensor communication</li>
+                    <li>ESP32 microcontroller integration</li>
+                    <li>AI prediction system integration</li>
+                </ul>
+
+                <form method="POST" action="/capture" id="captureForm"
+                      style="margin-top: 20px;">
+
+                    <button type="submit" class="primary-button"
+                            id="captureButton">
+                        Capture from R307 Sensor
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% if hardware_results %}
+
+            <div class="result-card">
+
+                <h3>Hardware Capture Results</h3>
+
+                <p>
+                    Predicted blood group:
+                    <strong>{{ hardware_results[0].blood_group }}</strong>
+                </p>
+
+                <div class="confidence-section">
+
+                    <h4>Model Confidence Level</h4>
+
+                    <div class="confidence-value">
+                        {{ hardware_results[0].confidence }}%
+                    </div>
+
+                </div>
+
+                <h4>Top 3 Predictions</h4>
+
+                {% for result in hardware_results %}
+
+                    <div class="result-row">
+                        <span>{{ result.blood_group }}</span>
+                        <span>{{ result.confidence }}%</span>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    <!-- FINGERPRINT IMAGE ANALYSIS SECTION -->
+
+    <section class="image-analysis-section" id="image-analysis">
+
+        <div class="section-heading">
+
+            <span class="section-tag">DEEP LEARNING TECHNOLOGY</span>
+
+            <h2>Fingerprint <span>Image Analysis</span></h2>
+
+            <p>
+                Explore how deep learning processes fingerprint images
+                for experimental blood group classification.
+            </p>
+
+        </div>
+
+
+        <div class="analysis-content">
+
+            <div class="analysis-details">
+
+                <h3>AI-Based Image Processing</h3>
+
+                <p>
+                    BioTech uses a ResNet50-based deep learning model
+                    to analyze fingerprint images and generate an
+                    experimental blood group prediction.
+                </p>
+
+                <ul>
+                    <li>Fingerprint image uploading</li>
+                    <li>Image preprocessing and resizing</li>
+                    <li>ResNet50 feature extraction</li>
+                    <li>Eight-class blood group classification</li>
+                </ul>
+
+
+                <form method="POST" enctype="multipart/form-data">
+
+                    <input
+                        type="file"
+                        name="fingerprint"
+                        id="fingerprint"
+                        accept=".bmp,.png,.jpg,.jpeg"
+                        required
+                    >
+
+                    <button type="submit" class="primary-button">
+                        Analyze Fingerprint →
+                    </button>
+
+                </form>
+                
+
+            </div>
+
+
+            <div class="analysis-image">
+
+                <img
+                    src="{{ url_for('static', filename='images/fingerprint-analysis.png') }}"
+                    alt="Fingerprint image analysis"
+                >
+
+            </div>
+
+        </div>
+
+
+        {% if error %}
+
+            <p class="error-message">{{ error }}</p>
+
+        {% endif %}
+
+
+        {% if results %}
+
+            <div class="result-card">
+
+                <h3>Analysis Results</h3>
+
+                <p>
+                    Predicted blood group:
+                    <strong>{{ results[0].blood_group }}</strong>
+                </p>
+
+                <div class="confidence-section">
+
+                    <h4>Model Confidence Level</h4>
+
+                    <div class="confidence-value">
+                        {{ results[0].confidence }}%
+                    </div>
+
+                    <div class="confidence-bar">
+                        <div
+                            class="confidence-fill"
+                            style="width: {{ results[0].confidence }}%;">
+                        </div>
+                    </div>
+
+                </div>
+
+                <h4>Top 3 Predictions</h4>
+
+                {% for result in results %}
+
+                    <div class="result-row">
+                        <span>{{ result.blood_group }}</span>
+                        <span>{{ result.confidence }}%</span>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- BLOOD GROUPS SECTION -->
+
+    <section class="blood-types" id="blood-types">
+
+        <div class="section-heading">
+
+            <span class="section-tag">CLASSIFICATION CATEGORIES</span>
+
+            <h2>Eight Blood Group <span>Categories</span></h2>
+
+            <p>
+                The model is configured to classify fingerprint images
+                into the following eight categories.
+            </p>
+
+        </div>
+
+        <div class="blood-grid">
+
+            <div class="blood-card"><h3>A+</h3></div>
+            <div class="blood-card"><h3>A-</h3></div>
+            <div class="blood-card"><h3>AB+</h3></div>
+            <div class="blood-card"><h3>AB-</h3></div>
+            <div class="blood-card"><h3>B+</h3></div>
+            <div class="blood-card"><h3>B-</h3></div>
+            <div class="blood-card"><h3>O+</h3></div>
+            <div class="blood-card"><h3>O-</h3></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECT INFORMATION -->
+
+    <section class="about-section" id="about">
+
+        <div class="about-content">
+
+            <span class="section-tag">ABOUT THE PROJECT</span>
+
+            <h2>Discover <span>BioTech</span></h2>
+
+            <p>
+                BioTech is an experimental engineering project that
+                explores the use of deep learning for fingerprint
+                image classification. It combines ResNet50-based
+                image analysis with a web interface and a planned
+                fingerprint hardware integration.
+            </p>
+
+            <a href="/about" class="primary-button">
+                Read About Our Project →
+            </a>
+
+        </div>
+
+    </section>
+
+
+        <!-- FOOTER -->
+
+    <footer class="footer" id="contact">
+
+        <a href="/" class="logo">
+            Bio<span>Tech</span>
+        </a>
+
+        <p>Experimental AI Fingerprint Analysis</p>
+
+        <p>© 2026 BioTech Project</p>
+
+    </footer>
+{% if scroll_to_hardware %}
+    <script>
+        window.addEventListener("load", function () {
+            document.getElementById("hardware").scrollIntoView({
+                behavior: "smooth"
+            });
+        });
+    </script>
+{% endif %}
+
+<script>
+    document.getElementById("captureForm").addEventListener("submit", function () {
+
+        document.querySelector(".analysis-image").classList.add("scanning");
+
+        document.getElementById("captureButton").disabled = true;
+
+        document.getElementById("captureButton").innerText = "Scanning...";
+
+    });
+</script>

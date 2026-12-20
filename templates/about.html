@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About BioTech</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">🧬 Bio<span>Tech</span></a>
+
+    <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/about" class="active">About</a>
+        <a href="/#hardware">Hardware Analysis</a>
+        <a href="/#image-analysis">Image Analysis</a>
+        <a href="/#analysis">Prediction</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="about-section">
+        <div class="about-content">
+            <span class="section-tag">ABOUT OUR PROJECT</span>
+            <h2>Understanding <span>BioTech</span></h2>
+            <p>
+                BioTech is an AI-powered experimental project that explores the
+                possibility of identifying blood groups through fingerprint patterns.
+                It uses ResNet50 deep learning technology to analyze fingerprint
+                images and predict the most likely blood group.
+
+                The application is developed using Python and Flask, with SQLite
+                to maintain prediction history. The project also aims to integrate
+                an R307 fingerprint sensor with an ESP32 microcontroller for
+                hardware-based fingerprint capture.
+
+                It is designed for academic and research purposes, and its
+                predictions require confirmation through standard laboratory
+                blood-group testing.
+            </p>
+        </div>
+    </section>
+
+    <section class="hardware-section">
+        <div class="section-heading">
+            <span class="section-tag">PROJECT OVERVIEW</span>
+            <h2>Our <span>Objectives</span></h2>
+        </div>
+
+        <div class="analysis-details">
+            <ul>
+            <p>
+                The main objective of BioTech is to explore the relationship
+                between fingerprint patterns and blood groups using artificial
+                intelligence. The project aims to develop a deep learning model
+                using ResNet50 to analyze fingerprint images and predict the
+                possible blood group. It also focuses on developing a simple
+                web interface for image uploading and prediction history
+                management. Additionally, the project aims to explore hardware
+                integration using an R307 fingerprint sensor and ESP32
+                microcontroller for fingerprint capture.
+            </p>
+            </ul>
+        </div>
+    </section>
+
+    <section class="image-analysis-section">
+        <div class="section-heading">
+            <span class="section-tag">TECHNOLOGY STACK</span>
+            <h2>Technologies <span>Used</span></h2>
+        </div>
+
+        <div class="blood-grid">
+            <div class="blood-card"><h3>Python</h3><p>Programming</p></div>
+            <div class="blood-card"><h3>ResNet50</h3><p>Deep Learning</p></div>
+            <div class="blood-card"><h3>Flask</h3><p>Web Framework</p></div>
+            <div class="blood-card"><h3>SQLite</h3><p>Database</p></div>
+            <div class="blood-card"><h3>ESP32</h3><p>Microcontroller</p></div>
+            <div class="blood-card"><h3>R307</h3><p>Fingerprint Sensor</p></div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="about-content">
+            <span class="section-tag">PROJECT WORKFLOW</span>
+            <h2>How BioTech <span>Works</span></h2>
+            <p>
+                A fingerprint image is uploaded through the web interface.
+                The image is preprocessed and supplied to the trained
+                ResNet50 model. The model produces a predicted category
+                and associated confidence score. Hardware integration
+                is being explored as a separate input method.
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <a href="/" class="logo">Bio<span>Tech</span></a>
+    <p>Experimental AI Fingerprint Analysis</p>
+    <p>© 2026 BioTech Project</p>
+</footer>
+
+</body>
+</html>

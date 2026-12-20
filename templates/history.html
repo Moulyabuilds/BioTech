@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction History | BioTech</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="/" class="logo">Bio<span>Tech</span></a>
+
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+        </nav>
+    </header>
+
+    <main class="history-section">
+
+        <div class="section-heading">
+            <span class="section-tag">DATABASE RECORDS</span>
+            <h2>Prediction <span>History</span></h2>
+            <p>View previously analyzed fingerprint images and their predictions.</p>
+        </div>
+
+        <div class="history-table-container">
+
+            <table class="history-table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Filename</th>
+                        <th>Blood Group</th>
+                        <th>Confidence</th>
+                        <th>Date & Time</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for record in records %}
+
+                    <tr>
+                        <td>{{ record.id }}</td>
+                        <td>{{ record.filename }}</td>
+                        <td>{{ record.prediction }}</td>
+                        <td>{{ record.confidence }}%</td>
+                        <td>{{ record.created_at }}</td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="5">No prediction records found.</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="history-back">
+            <a href="/" class="primary-button">← Back to Home</a>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <a href="/" class="logo">Bio<span>Tech</span></a>
+        <p>Experimental AI Fingerprint Analysis</p>
+        <p>© 2026 BioTech Project</p>
+    </footer>
+
+</body>
+</html>

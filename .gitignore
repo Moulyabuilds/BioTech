@@ -1,0 +1,49 @@
+
+# Python environments
+venv/
+tf_test/
+biotech_env/
+__pycache__/
+*.py[cod]
+
+# Dataset and uploaded fingerprints
+dataset/
+uploads/
+*.zip
+
+# Model files (we will decide which trained models to publish)
+models/*.h5
+models/*.keras
+models/*.pkl
+
+# Local database
+database/*.db
+database/*.sqlite3
+
+# IDE and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+# Unused training models
+models/*.keras
+models/*.h5
+models/*.pkl
+# Temporary fingerprint capture and preview files
+fingerprint_image.raw
+fingerprint_packets.bin
+fingerprint_corrected.png
+fingerprint_enhanced.png
+fingerprint_preview.png
+
+# Empty unused files
+data_test.py
+data_train.py
+encoding.py
+image_test.py
+live.py
+model_training.ipynb
+storing.py
