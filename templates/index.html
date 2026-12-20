@@ -128,8 +128,7 @@
                     <li>Eight-class blood group classification</li>
                 </ul>
 
-
-                <form method="POST" enctype="multipart/form-data">
+                    <form method="POST" enctype="multipart/form-data" id="imageAnalysisForm">
 
                     <input
                         type="file"
@@ -156,6 +155,8 @@
                     alt="Fingerprint image analysis"
                 >
 
+                <span class="scan-line"></span>
+
             </div>
 
         </div>
@@ -168,10 +169,9 @@
         {% endif %}
 
 
+        <div id="image-analysis-results">
         {% if results %}
-
-            <div class="result-card">
-
+                <div class="result-card">
                 <h3>Analysis Results</h3>
 
                 <p>
@@ -210,6 +210,7 @@
             </div>
 
         {% endif %}
+        </div>
 
     </section>
 
@@ -269,6 +270,7 @@
 
         </div>
 
+        <div id="hardware-analysis-results">
         {% if hardware_results %}
 
             <div class="result-card">
@@ -304,6 +306,7 @@
             </div>
 
         {% endif %}
+        </div>
 
     </section>
 
@@ -391,14 +394,90 @@
     </script>
 {% endif %}
 
+{% if results %}
 <script>
-    document.getElementById("captureForm").addEventListener("submit", function () {
+    window.addEventListener("load", function () {
+        document.getElementById("image-analysis").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    });
+</script>
+{% endif %}
 
-        document.querySelector(".analysis-image").classList.add("scanning");
+<script>
+    // IMAGE ANALYSIS
+    document.getElementById("imageAnalysisForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
 
-        document.getElementById("captureButton").disabled = true;
+        const form = this;
+        const button = form.querySelector("button");
+        const resultsArea = document.getElementById("image-analysis-results");
 
-        document.getElementById("captureButton").innerText = "Scanning...";
+        document.querySelector("#image-analysis .analysis-image").classList.add("scanning");
+        button.disabled = true;
+        button.innerText = "Analyzing...";
 
+        try {
+            const response = await fetch("/", {
+                method: "POST",
+                body: new FormData(form)
+            });
+
+            const html = await response.text();
+            const doc = new DOMParser().parseFromString(html, "text/html");
+            const newResults = doc.getElementById("image-analysis-results");
+
+            if (newResults) {
+                resultsArea.innerHTML = newResults.innerHTML;
+            }
+
+            resultsArea.scrollIntoView({ behavior: "smooth", block: "center" });
+
+        } catch (error) {
+            resultsArea.innerText = "Unable to analyze the image. Please try again.";
+        } finally {
+            document.querySelector("#image-analysis .analysis-image").classList.remove("scanning");
+            button.disabled = false;
+            button.innerText = "Analyze Fingerprint →";
+        }
+    });
+
+
+    // HARDWARE ANALYSIS
+    document.getElementById("captureForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const form = this;
+        const button = document.getElementById("captureButton");
+        const resultsArea = document.getElementById("hardware-analysis-results");
+
+        document.querySelector("#hardware .analysis-image").classList.add("scanning");
+        button.disabled = true;
+        button.innerText = "Scanning...";
+
+        try {
+            const response = await fetch("/capture", {
+                method: "POST",
+                body: new FormData(form)
+            });
+
+            const html = await response.text();
+            const doc = new DOMParser().parseFromString(html, "text/html");
+            const newResults = doc.getElementById("hardware-analysis-results");
+
+            if (newResults) {
+                resultsArea.innerHTML = newResults.innerHTML;
+            }
+
+            resultsArea.scrollIntoView({ behavior: "smooth", block: "center" });
+
+        } catch (error) {
+            resultsArea.innerText = "Hardware capture failed. Please try again.";
+        } finally {
+            document.querySelector("#hardware .analysis-image").classList.remove("scanning");
+            button.disabled = false;
+            button.innerText = "Capture from R307 Sensor";
+        }
     });
 </script>
